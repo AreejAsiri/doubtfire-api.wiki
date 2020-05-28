@@ -37,7 +37,9 @@ $ docker-compose exec api bundle exec rake db:setup db:migrate
 All of the dependencies of Doubtfire-api is going to be downloaded and created into an image.
 By this time image and Container will be created for Doubtfire-api
 
-Step 7: Check doubtfire-api is up and running by connecting to the localhost http://localhost:3000/api/docs/. You should see all the Doubtfire endpoints, which means the API is running.
+Step 7: Check doubtfire-api is up and running by connecting to the localhost http://localhost:3000/api/docs/. 
+
+You should see all the Doubtfire endpoints, which means the API is running.
 
 Step 8: list image and container 
 
