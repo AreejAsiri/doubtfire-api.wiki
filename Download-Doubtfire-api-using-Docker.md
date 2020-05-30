@@ -3,7 +3,7 @@
 ### Prerequisites
 Docker downloaded on to your local desktop.
 
-### Steps for creating the image
+### Steps for creating the doubtfire-api container
 Step 1: Create a folder in your desired directory and open the terminal pointing at the folder location
 
 Step 2: Clone the Doubtfire-api repository to your created folder using the terminal.
@@ -14,34 +14,15 @@ All the files will be copied to your new directory with the folder name Doubtfir
 
 Step 3: Open a new terminal at the Doubtfire-api location that been created at the newly-created directory.
 
-Step 4: Now create the image from a Dockerfile using
+Step 4: Run the following command in the terminal to build the doubtfire-api container
 ```
-$ docker build -t <image name> .
+$ docker-compose up --build -d && docker-compose exec api bundle exec rake db:setup db:migrate
 ```
-Example: image Name is  doubtfire-api
-```
-$ docker build -t doubtfire-api .
-```
-Step 5: Build doubtfire-api image before starting the container
-```
-$ docker-compose up --build
-```
-
-Then Command + t to open new terminal tap
-
-Step 6: set up database tables in the new terminal tap run
-
-```
-$ docker-compose exec api bundle exec rake db:setup db:migrate
-```
-All of the dependencies of Doubtfire-api is going to be downloaded and created into an image.
-By this time image and Container will be created for Doubtfire-api
-
-Step 7: Check doubtfire-api is up and running by connecting to the localhost http://localhost:3000/api/docs/. 
+Step 5: Check doubtfire-api is up and running by connecting to the localhost http://localhost:3000/api/docs/ 
 
 You should see all the Doubtfire endpoints, which means the API is running.
 
-Step 8: list image and container 
+Step 6: list image and container 
 
 ```
 $ docker images ls
@@ -50,8 +31,12 @@ $ docker images ls
 ```
 $ docker container ls –all
 ```
-Step 8: stop container and remove container and images created by up
-
+Step 7: Stop doubtfire-api container
 ```
-$ docker-compose down
+docker-compose down
+```
+
+Step 8: Run doubtfire-api container
+```
+ docker-compose up -d && docker-compose exec api bundle exec rake db:setup db:migrate
 ```
