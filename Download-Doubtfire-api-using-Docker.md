@@ -25,11 +25,11 @@ You should see all the Doubtfire endpoints, which means the API is running.
 Step 6: list image and container 
 
 ```
-$ docker images ls
+$ docker image ls
 ```
 
 ```
-$ docker container ls –all
+$ docker container ls
 ```
 Step 7: Stop doubtfire-api container
 ```
