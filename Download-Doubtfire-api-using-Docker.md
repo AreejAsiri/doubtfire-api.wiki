@@ -22,7 +22,17 @@ Step 5: Check doubtfire-api is up and running by connecting to the localhost htt
 
 You should see all the Doubtfire endpoints, which means the API is running.
 
-Step 6: list image and container 
+Step 6: Stop doubtfire-api container
+```
+docker-compose down
+```
+
+Step 7: Run doubtfire-api container
+```
+ docker-compose up -d && docker-compose exec api bundle exec rake db:setup db:migrate
+```
+
+Step 8: list image and container 
 
 ```
 $ docker image ls
@@ -30,13 +40,4 @@ $ docker image ls
 
 ```
 $ docker container ls
-```
-Step 7: Stop doubtfire-api container
-```
-docker-compose down
-```
-
-Step 8: Run doubtfire-api container
-```
- docker-compose up -d && docker-compose exec api bundle exec rake db:setup db:migrate
 ```
